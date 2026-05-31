@@ -1,0 +1,22 @@
+# Ignore PDFs and dataset folders not to be committed
+*.pdf
+
+# Local dataset folders (contain spaces)
+data/set\ 26/
+data/val\ 26/
+
+# Python artifacts
+__pycache__/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+# VSCODE
+.vscode
+
+
+# testing scripts
+scripts
