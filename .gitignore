@@ -1,5 +1,6 @@
 # Ignore PDFs and dataset folders not to be committed
 *.pdf
+*.txt
 
 # Local dataset folders (contain spaces)
 data/set\ 26/
