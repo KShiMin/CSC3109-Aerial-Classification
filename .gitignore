@@ -152,3 +152,8 @@ tmp/
 # Custom folders
 data/
 .venv/
+
+# Model weights and training outputs
+*.pth
+*.pt
+notebooks/convnext-tiny/runs_*/
