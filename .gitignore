@@ -158,3 +158,5 @@ data/
 *.pt
 notebooks/convnext-tiny/runs_*/
 notebooks/convnext-tiny/convnext-tiny-*
+/runs/
+notebooks/*/runs/
