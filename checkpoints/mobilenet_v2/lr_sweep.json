@@ -1,0 +1,20 @@
+[
+  {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_loss": 0.023054,
+    "val_acc": 0.991071
+  },
+  {
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "val_loss": 0.026792,
+    "val_acc": 0.992857
+  },
+  {
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "val_loss": 0.027653,
+    "val_acc": 0.992857
+  }
+]

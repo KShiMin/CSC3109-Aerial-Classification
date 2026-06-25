@@ -1,0 +1,23 @@
+[
+  {
+    "ratio": 0.7,
+    "train_n": 1959,
+    "val_n": 841,
+    "val_loss": 0.1944,
+    "val_acc": 0.942925
+  },
+  {
+    "ratio": 0.8,
+    "train_n": 2240,
+    "val_n": 560,
+    "val_loss": 0.111941,
+    "val_acc": 0.969643
+  },
+  {
+    "ratio": 0.9,
+    "train_n": 2520,
+    "val_n": 280,
+    "val_loss": 0.127986,
+    "val_acc": 0.960714
+  }
+]
