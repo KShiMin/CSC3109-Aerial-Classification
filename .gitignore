@@ -1,6 +1,7 @@
 # Ignore PDFs and dataset folders not to be committed
 *.pdf
 *.txt
+*.docx
 
 # Local dataset folders (contain spaces)
 data/set\ 26/
@@ -18,6 +19,9 @@ venv/
 # VSCODE
 .vscode
 
+
+# Model checkpoints (too large for GitHub)
+checkpoints/
 
 # testing scripts
 scripts
