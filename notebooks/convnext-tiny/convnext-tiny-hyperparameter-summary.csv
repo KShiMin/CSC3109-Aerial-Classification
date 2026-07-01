@@ -1,2 +1,0 @@
-run,selection_metric,score,accuracy,macro_precision,macro_recall,macro_f1,val_loss,best_epoch,best_metric,model,pretrained,epochs,img_size,batch_size,num_workers,optimizer,lr,weight_decay,dropout,freeze_backbone,augmentation,patience,val_size
-run_001,macro_f1,0.9892655771460241,0.9892857142857143,0.9894093004764333,0.9892857142857143,0.9892655771460241,0.04618029275443405,25,0.9892655771460241,convnext_tiny,False,30,224,16,0,AdamW,0.0001,0.01,0.2,False,True,8,0.2
