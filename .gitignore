@@ -153,6 +153,7 @@ tmp/
 data/
 .venv/
 venv/
+.env
 
 # Model weights and training outputs
 checkpoints/
