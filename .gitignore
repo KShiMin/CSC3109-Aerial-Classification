@@ -154,9 +154,14 @@ data/
 .venv/
 
 # Model weights and training outputs
+checkpoints/
 *.pth
 *.pt
 notebooks/convnext-tiny/runs_*/
 notebooks/convnext-tiny/convnext-tiny-*
 /runs/
 notebooks/*/runs/
+
+# Additional IDE/assistant metadata
+.idea/
+.claude/
