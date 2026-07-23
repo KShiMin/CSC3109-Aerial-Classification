@@ -152,6 +152,7 @@ tmp/
 # Custom folders
 data/
 .venv/
+venv/
 
 # Model weights and training outputs
 checkpoints/
@@ -165,3 +166,6 @@ notebooks/*/runs/
 # Additional IDE/assistant metadata
 .idea/
 .claude/
+
+# testing scripts
+scripts
