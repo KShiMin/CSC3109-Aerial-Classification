@@ -4,6 +4,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
+import timm
 import torch
 from PIL import Image
 from torch import nn
@@ -156,26 +157,18 @@ class TorchvisionPredictor(BasePredictor):
         num_classes: int,
     ) -> nn.Module:
         if architecture == "swin_t":
-            model = models.swin_t(weights=None)
-
-            in_features = model.head.in_features
-            model.head = nn.Linear(
-                in_features,
-                num_classes,
+            return timm.create_model(
+                "swin_tiny_patch4_window7_224",
+                pretrained=False,
+                num_classes=num_classes,
             )
-
-            return model
 
         if architecture == "vit_b_16":
-            model = models.vit_b_16(weights=None)
-
-            in_features = model.heads.head.in_features
-            model.heads.head = nn.Linear(
-                in_features,
-                num_classes,
+            return timm.create_model(
+                "vit_base_patch16_224",
+                pretrained=False,
+                num_classes=num_classes,
             )
-
-            return model
 
         if architecture == "convnext_tiny":
             model = models.convnext_tiny(weights=None)
@@ -190,6 +183,8 @@ class TorchvisionPredictor(BasePredictor):
 
         if architecture == "efficientnet_b0":
             model = models.efficientnet_b0(weights=None)
+
+            model.avgpool = nn.AdaptiveMaxPool2d(1)
 
             in_features = model.classifier[1].in_features
             model.classifier[1] = nn.Linear(

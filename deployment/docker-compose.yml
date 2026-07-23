@@ -1,0 +1,22 @@
+services:
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: csc3109-aerial-classifier:latest
+    container_name: csc3109-streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      - MODEL_BACKEND=${MODEL_BACKEND:-ultralytics}
+      - MODEL_PATH=${MODEL_PATH:-models/selected_model.pt}
+      - MODEL_DEVICE=${MODEL_DEVICE:-auto}
+      - MODEL_IMAGE_SIZE=${MODEL_IMAGE_SIZE:-160}
+      - MODEL_ARCHITECTURE=${MODEL_ARCHITECTURE:-}
+      - MODEL_RESIZE_SIZE=${MODEL_RESIZE_SIZE:-}
+      - MODEL_PREPROCESSING=${MODEL_PREPROCESSING:-stretch}
+      - MODEL_CLASS_NAMES=${MODEL_CLASS_NAMES:-oil_gas_field,oil_well,storage_tank,transformer_station}
+    volumes:
+
+      - ./models:/app/models:ro
+    restart: unless-stopped

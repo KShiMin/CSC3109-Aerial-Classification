@@ -22,6 +22,11 @@ class Settings:
     model_preprocessing: str
     class_names: list[str]
 
+def _clean(value: str) -> str:
+    """Strip inline comments so Docker ``--env-file`` values are safe."""
+    return value.split("#")[0].strip()
+
+
 def resolve_device(configured_device: str) -> str:
     configured_device = configured_device.strip().lower()
 
@@ -42,32 +47,32 @@ def resolve_device(configured_device: str) -> str:
 
 
 def load_settings() -> Settings:
-    model_path_value = os.getenv(
+    model_path_value = _clean(os.getenv(
         "MODEL_PATH",
         "models/selected_model.pt",
-    )
+    ))
 
     model_path = Path(model_path_value)
 
     if not model_path.is_absolute():
         model_path = PROJECT_ROOT / model_path
 
-    image_size = int(os.getenv("MODEL_IMAGE_SIZE", "160"))
+    image_size = int(_clean(os.getenv("MODEL_IMAGE_SIZE", "160")))
 
     if image_size <= 0:
         raise ValueError("MODEL_IMAGE_SIZE must be greater than zero.")
 
-    architecture = os.getenv(
+    architecture = _clean(os.getenv(
         "MODEL_ARCHITECTURE",
         "",
-    ).strip().lower()
+    )).strip().lower()
 
-    preprocessing = os.getenv(
+    preprocessing = _clean(os.getenv(
         "MODEL_PREPROCESSING",
         "stretch",
-    ).strip().lower()
+    )).strip().lower()
 
-    resize_size_value = os.getenv("MODEL_RESIZE_SIZE", "").strip()
+    resize_size_value = _clean(os.getenv("MODEL_RESIZE_SIZE", "")).strip()
     resize_size = (
         int(resize_size_value)
         if resize_size_value
@@ -76,7 +81,7 @@ def load_settings() -> Settings:
 
     class_names = [
         name.strip()
-        for name in os.getenv(
+        for name in _clean(os.getenv(
             "MODEL_CLASS_NAMES",
             (
                 "oil_gas_field,"
@@ -84,18 +89,18 @@ def load_settings() -> Settings:
                 "storage_tank,"
                 "transformer_station"
             ),
-        ).split(",")
+        )).split(",")
         if name.strip()
     ]
 
     return Settings(
-        model_backend=os.getenv(
+        model_backend=_clean(os.getenv(
             "MODEL_BACKEND",
             "ultralytics",
-        ).strip().lower(),
+        )).strip().lower(),
         model_path=model_path,
         model_device=resolve_device(
-            os.getenv("MODEL_DEVICE", "auto")
+            _clean(os.getenv("MODEL_DEVICE", "auto"))
         ),
         model_image_size=image_size,
         model_architecture=architecture or None,
