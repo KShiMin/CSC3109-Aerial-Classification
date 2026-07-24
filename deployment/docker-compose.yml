@@ -1,3 +1,5 @@
+name: csc3109-aerial-classifier-group26
+
 services:
   streamlit:
     build:
