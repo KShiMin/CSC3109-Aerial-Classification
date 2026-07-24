@@ -117,17 +117,6 @@ def main() -> None:
     if "inference_time_ms" not in st.session_state:
         st.session_state.inference_time_ms = None
 
-    with st.sidebar:
-        st.header("Deployment configuration")
-        st.write(f"**Backend:** `{settings.model_backend}`")
-        st.write(f"**Device:** `{settings.model_device}`")
-        st.write(
-            f"**Model input size:** "
-            f"`{settings.model_image_size} x "
-            f"{settings.model_image_size}`"
-        )
-        st.write(f"**Model:** `{settings.model_path.name}`")
-
     uploaded_file = st.file_uploader(
         "Upload an image",
         type=["jpg", "jpeg", "png", "webp"],
