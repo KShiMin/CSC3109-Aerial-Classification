@@ -4,7 +4,6 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
-import timm
 import torch
 from PIL import Image
 from torch import nn
@@ -15,9 +14,6 @@ from app.inference.base import BasePredictor, PredictionResult
 
 
 SUPPORTED_ARCHITECTURES = {
-    "swin_t",
-    "vit_b_16",
-    "convnext_tiny",
     "efficientnet_b0",
 }
 
@@ -27,9 +23,6 @@ class TorchvisionPredictor(BasePredictor):
     Inference helper for TorchVision classification models.
 
     Supported architectures:
-    - swin_t
-    - vit_b_16
-    - convnext_tiny
     - efficientnet_b0
     """
 
@@ -156,30 +149,6 @@ class TorchvisionPredictor(BasePredictor):
         architecture: str,
         num_classes: int,
     ) -> nn.Module:
-        if architecture == "swin_t":
-            return timm.create_model(
-                "swin_tiny_patch4_window7_224",
-                pretrained=False,
-                num_classes=num_classes,
-            )
-
-        if architecture == "vit_b_16":
-            return timm.create_model(
-                "vit_base_patch16_224",
-                pretrained=False,
-                num_classes=num_classes,
-            )
-
-        if architecture == "convnext_tiny":
-            model = models.convnext_tiny(weights=None)
-
-            in_features = model.classifier[2].in_features
-            model.classifier[2] = nn.Linear(
-                in_features,
-                num_classes,
-            )
-
-            return model
 
         if architecture == "efficientnet_b0":
             model = models.efficientnet_b0(weights=None)
