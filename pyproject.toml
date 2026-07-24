@@ -86,3 +86,8 @@ explicit = true
 name = "pytorch-cu128"
 url = "https://download.pytorch.org/whl/cu128"
 explicit = true
+
+[tool.uv.workspace]
+exclude = [
+    "deployment",
+]
