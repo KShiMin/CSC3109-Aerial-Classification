@@ -8,7 +8,7 @@ services:
     image: csc3109-aerial-classifier:latest
     container_name: csc3109-streamlit
     ports:
-      - "8501:8501"
+      - "127.0.0.1:8501:8501"
     environment:
       - MODEL_BACKEND=${MODEL_BACKEND:-torchvision}
       - MODEL_ARCHITECTURE=${MODEL_ARCHITECTURE:-efficientnet_b0}
