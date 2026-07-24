@@ -5,7 +5,7 @@ __pycache__/
 .venv/
 venv/
 
-# Local env overrides — never bake into the image
+# Local env overrides - never bake into the image
 .env
 
 # IDE / editor
@@ -23,5 +23,5 @@ Dockerfile
 .dockerignore
 docker-compose*.yml
 
-# Model files — mount at runtime, don't bake in
+# Model files - mount at runtime, don't bake in
 models/

@@ -49,7 +49,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
 COPY app/ ./app/
 COPY .streamlit/ ./.streamlit/
 
-# Copy .env.example as the default env file — override at runtime with a
+# Copy .env.example as the default env file - override at runtime with a
 # real .env or docker-compose environment variables.
 COPY .env.example ./.env
 

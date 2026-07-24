@@ -1,4 +1,4 @@
-# Aerial Image Classifier — Streamlit Deployment
+# Aerial Image Classifier - Streamlit Deployment
 
 Streamlit web app for classifying aerial images into four categories:
 **oil/gas field**, **oil well**, **storage tank**, and **transformer station**.

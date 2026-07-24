@@ -10,7 +10,7 @@ from app.inference.factory import create_predictor
 
 st.set_page_config(
     page_title="Aerial Image Classifier",
-    page_icon="🛰️",
+    page_icon=":satellite:",
     layout="wide",
 )
 
@@ -123,7 +123,7 @@ def main() -> None:
         st.write(f"**Device:** `{settings.model_device}`")
         st.write(
             f"**Model input size:** "
-            f"`{settings.model_image_size} × "
+            f"`{settings.model_image_size} x "
             f"{settings.model_image_size}`"
         )
         st.write(f"**Model:** `{settings.model_path.name}`")
@@ -164,8 +164,8 @@ def main() -> None:
         st.image(
             display_image,
             caption=(
-                f"{uploaded_file.name} — "
-                f"Original size: {image.width} × {image.height}px"
+                f"{uploaded_file.name} - "
+                f"Original size: {image.width} x {image.height}px"
             ),
             width="stretch",
         )
