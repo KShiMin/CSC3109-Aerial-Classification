@@ -49,7 +49,7 @@ def resolve_device(configured_device: str) -> str:
 def load_settings() -> Settings:
     model_path_value = _clean(os.getenv(
         "MODEL_PATH",
-        "models/selected_model.pt",
+        "models/efficientnet_b0.pt",
     ))
 
     model_path = Path(model_path_value)
@@ -57,14 +57,14 @@ def load_settings() -> Settings:
     if not model_path.is_absolute():
         model_path = PROJECT_ROOT / model_path
 
-    image_size = int(_clean(os.getenv("MODEL_IMAGE_SIZE", "160")))
+    image_size = int(_clean(os.getenv("MODEL_IMAGE_SIZE", "224")))
 
     if image_size <= 0:
         raise ValueError("MODEL_IMAGE_SIZE must be greater than zero.")
 
     architecture = _clean(os.getenv(
         "MODEL_ARCHITECTURE",
-        "",
+        "efficientnet_b0",
     )).strip().lower()
 
     preprocessing = _clean(os.getenv(
@@ -96,7 +96,7 @@ def load_settings() -> Settings:
     return Settings(
         model_backend=_clean(os.getenv(
             "MODEL_BACKEND",
-            "ultralytics",
+            "torchvision",
         )).strip().lower(),
         model_path=model_path,
         model_device=resolve_device(
