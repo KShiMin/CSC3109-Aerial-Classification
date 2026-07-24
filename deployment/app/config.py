@@ -17,10 +17,7 @@ class Settings:
     model_path: Path
     model_device: str
     model_image_size: int
-    model_architecture: str | None
-    model_resize_size: int | None
-    model_preprocessing: str
-    class_names: list[str]
+
 
 def _clean(value: str) -> str:
     """Strip inline comments so Docker ``--env-file`` values are safe."""
@@ -49,7 +46,7 @@ def resolve_device(configured_device: str) -> str:
 def load_settings() -> Settings:
     model_path_value = _clean(os.getenv(
         "MODEL_PATH",
-        "models/efficientnet_b0.pt",
+        "models/yolov8_efficient_practical_model.pt",
     ))
 
     model_path = Path(model_path_value)
@@ -57,54 +54,20 @@ def load_settings() -> Settings:
     if not model_path.is_absolute():
         model_path = PROJECT_ROOT / model_path
 
-    image_size = int(_clean(os.getenv("MODEL_IMAGE_SIZE", "224")))
+    image_size = int(_clean(os.getenv("MODEL_IMAGE_SIZE", "160")))
 
     if image_size <= 0:
         raise ValueError("MODEL_IMAGE_SIZE must be greater than zero.")
 
-    architecture = _clean(os.getenv(
-        "MODEL_ARCHITECTURE",
-        "efficientnet_b0",
-    )).strip().lower()
-
-    preprocessing = _clean(os.getenv(
-        "MODEL_PREPROCESSING",
-        "stretch",
-    )).strip().lower()
-
-    resize_size_value = _clean(os.getenv("MODEL_RESIZE_SIZE", "")).strip()
-    resize_size = (
-        int(resize_size_value)
-        if resize_size_value
-        else None
-    )
-
-    class_names = [
-        name.strip()
-        for name in _clean(os.getenv(
-            "MODEL_CLASS_NAMES",
-            (
-                "oil_gas_field,"
-                "oil_well,"
-                "storage_tank,"
-                "transformer_station"
-            ),
-        )).split(",")
-        if name.strip()
-    ]
 
     return Settings(
         model_backend=_clean(os.getenv(
             "MODEL_BACKEND",
-            "torchvision",
+            "ultralytics",
         )).strip().lower(),
         model_path=model_path,
         model_device=resolve_device(
             _clean(os.getenv("MODEL_DEVICE", "auto"))
         ),
         model_image_size=image_size,
-        model_architecture=architecture or None,
-        model_resize_size=resize_size,
-        model_preprocessing=preprocessing,
-        class_names=class_names,
-)
+    )

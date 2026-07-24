@@ -9,7 +9,7 @@ dependencies = [
     "python-dotenv>=1.2.2",
     "streamlit>=1.60.0",
     "torch>=2.12.1",
-    "torchvision>=0.27.1",
+    "ultralytics>=8.4.104",
 ]
 
 [dependency-groups]

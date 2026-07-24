@@ -10,13 +10,10 @@ services:
     ports:
       - "127.0.0.1:8501:8501"
     environment:
-      - MODEL_BACKEND=${MODEL_BACKEND:-torchvision}
-      - MODEL_ARCHITECTURE=${MODEL_ARCHITECTURE:-efficientnet_b0}
-      - MODEL_PATH=${MODEL_PATH:-models/efficientnet_b0.pt}
-      - MODEL_DEVICE=${MODEL_DEVICE:-auto}
-      - MODEL_IMAGE_SIZE=${MODEL_IMAGE_SIZE:-224}
-      - MODEL_PREPROCESSING=${MODEL_PREPROCESSING:-stretch}
-      - MODEL_CLASS_NAMES=${MODEL_CLASS_NAMES:-oil_gas_field,oil_well,storage_tank,transformer_station}
+    - MODEL_BACKEND=${MODEL_BACKEND:-ultralytics}
+    - MODEL_PATH=${MODEL_PATH:-models/yolov8_efficient_practical_model.pt}
+    - MODEL_DEVICE=${MODEL_DEVICE:-auto}
+    - MODEL_IMAGE_SIZE=${MODEL_IMAGE_SIZE:-160}
     volumes:
 
       - ./models:/app/models:ro
