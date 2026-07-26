@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local env overrides - never bake into the image
+.env
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker self-reference
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Model files - mount at runtime, don't bake in
+models/

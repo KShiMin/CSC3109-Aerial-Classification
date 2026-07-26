@@ -1,0 +1,20 @@
+name: csc3109-aerial-classifier-group26
+
+services:
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: csc3109-aerial-classifier:latest
+    container_name: csc3109-streamlit
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+    - MODEL_BACKEND=${MODEL_BACKEND:-ultralytics}
+    - MODEL_PATH=${MODEL_PATH:-models/yolov8_efficient_practical_model.pt}
+    - MODEL_DEVICE=${MODEL_DEVICE:-auto}
+    - MODEL_IMAGE_SIZE=${MODEL_IMAGE_SIZE:-160}
+    volumes:
+
+      - ./models:/app/models:ro
+    restart: unless-stopped
